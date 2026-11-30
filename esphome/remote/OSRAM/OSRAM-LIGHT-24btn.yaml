@@ -46,10 +46,6 @@ button:
   - platform: template
     name: "${ir_prefix} FLASH"
     on_press:
-      - remote_transmitter.transmit_pioneer: {rc_code_1: 0x000E, rc_code_2: 0x0000}
-  - platform: template
-    name: "${ir_prefix} FLASH"
-    on_press:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x000F, rc_code_2: 0x0000}
   - platform: template
     name: "${ir_prefix} R50"
