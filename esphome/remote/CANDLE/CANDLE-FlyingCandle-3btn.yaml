@@ -2,21 +2,18 @@ button:
   - platform: template
     name: "candle on"
     on_press:
-      then:
-        - remote_transmitter.transmit_pioneer: 
-            rc_code_1: 0x0105 
-            rc_code_2: 0x0000
+      remote_transmitter.transmit_pioneer: 
+        rc_code_1: 0x0105 
+        rc_code_2: 0x0000
   - platform: template
     name: "candle off"
     on_press:
-      then:
-        - remote_transmitter.transmit_pioneer: 
-            rc_code_1: 0x011A
-            rc_code_2: 0x0000
+      remote_transmitter.transmit_pioneer: 
+        rc_code_1: 0x011A
+        rc_code_2: 0x0000
   - platform: template
     name: "6h"
     on_press:
-      then:
-        - remote_transmitter.transmit_pioneer: 
-            rc_code_1: 0x011B
-            rc_code_2: 0x0000
+      remote_transmitter.transmit_pioneer: 
+        rc_code_1: 0x011B
+        rc_code_2: 0x0000
