@@ -2,45 +2,39 @@ button:
   - platform: template
     name: "${ir_prefix} increse brightness"
     on_press:
-      then:
-        - remote_transmitter.transmit_pioneer:
-            rc_code_1: 0x0000
-            rc_code_2: 0x0000
+      - remote_transmitter.transmit_pioneer:
+          rc_code_1: 0x0000
+          rc_code_2: 0x0000
   - platform: template
     name: "${ir_prefix} decrease brightness"
     on_press:
-      then:
-        - remote_transmitter.transmit_pioneer:
-            rc_code_1: 0x0002
-            rc_code_2: 0x0000
+      - remote_transmitter.transmit_pioneer:
+          rc_code_1: 0x0002
+          rc_code_2: 0x0000
   - platform: template
     name: "${ir_prefix} off"
     on_press:
-      then:
-        - remote_transmitter.transmit_pioneer:
-          rc_code_1: 0x0006
-          rc_code_2: 0x0000
+      - remote_transmitter.transmit_pioneer:
+        rc_code_1: 0x0006
+        rc_code_2: 0x0000
   - platform: template
     name: "${ir_prefix} on"
     on_press:
-      then:
-        - remote_transmitter.transmit_pioneer:
-            rc_code_1: 0x0007
-            rc_code_2: 0x0000
+      - remote_transmitter.transmit_pioneer:
+          rc_code_1: 0x0007
+          rc_code_2: 0x0000
   - platform: template
     name: "${ir_prefix} R"
     on_press:
-      then:
-        - remote_transmitter.transmit_pioneer:
-            rc_code_1: 0x0008
-            rc_code_2: 0x0000
+      - remote_transmitter.transmit_pioneer:
+          rc_code_1: 0x0008
+          rc_code_2: 0x0000
   - platform: template
     name: "${ir_prefix} G"
     on_press:
-      then:
-        - remote_transmitter.transmit_pioneer:
-            rc_code_1: 0x0009
-            rc_code_2: 0x0000
+      - remote_transmitter.transmit_pioneer:
+          rc_code_1: 0x0009
+          rc_code_2: 0x0000
   - platform: template
     name: "${ir_prefix} B"
     on_press:
