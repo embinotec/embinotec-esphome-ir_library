@@ -1,0 +1,8 @@
+button:
+  - platform: template
+    name: "${ir_prefix} Power"
+    on_press:
+      - remote_transmitter.transmit_nec:
+          address: ${ir_addr}
+          command: 0x00
+  

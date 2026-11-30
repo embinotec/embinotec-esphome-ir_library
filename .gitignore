@@ -1,0 +1,10 @@
+# project 
+
+# IDE
+.vscode/
+
+# eshome files
+
+secrets.yaml
+.esphome/
+__pycache__/
