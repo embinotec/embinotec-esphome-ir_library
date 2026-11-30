@@ -1,6 +1,6 @@
 button:
   - platform: template
-    name: "${ir_prefix} increse brightness"
+    name: "${ir_prefix} increase brightness"
     on_press:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x0000, rc_code_2: 0x0000}
   - platform: template
@@ -52,7 +52,7 @@ button:
     on_press:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x0010, rc_code_2: 0x0000}
   - platform: template
-    name: "${ir_prefix} G50" 
+    name: "${ir_prefix} G50"
     on_press:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x0011, rc_code_2: 0x0000}
   - platform: template

@@ -1,13 +1,13 @@
 button:
   - platform: template
-    name: "candle on"
+    name: "candle off"
     on_press:
       then:
         - remote_transmitter.transmit_pioneer: 
             rc_code_1: 0x0105 
             rc_code_2: 0x0000
   - platform: template
-    name: "candle off"
+    name: "candle on"
     on_press:
       then:
         - remote_transmitter.transmit_pioneer: 
