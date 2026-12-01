@@ -1,0 +1,22 @@
+# embinotec esphome ir-library CHANGELOG
+
+All notable changes to this project/product will be documented in this file.
+
+## unrelased/future work
+
+- 
+
+<!-- towncrier release notes start -->
+
+## [0.2.0](https://github.com/embinotec/embinotec-esphome-ir-library) - 2026-12-01
+
+### Added
+
+- HAPPINTESSLIGHT-submersibe-21btn
+
+## [0.1.0](https://github.com/embinotec/embinotec-esphome-ir-library) - 2026-11-30
+
+### Added
+
+- OSRAM-LIGHT-24btn
+- CANDLE-FlyingCandle-3btn
