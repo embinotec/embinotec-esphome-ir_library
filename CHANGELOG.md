@@ -4,7 +4,7 @@ All notable changes to this project/product will be documented in this file.
 
 ## unrelased/future work
 
-- 
+- workflow checks of image and group ids
 
 <!-- towncrier release notes start -->
 

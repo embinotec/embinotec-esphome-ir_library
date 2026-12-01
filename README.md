@@ -7,6 +7,11 @@ IR-library for embinotec-esphome-ir_booster project
 
 - LIGHT
   - LIGHTBULB
+  - STRIP
+  - LAMP
+  - OUTDOOR
+- FAN
+- CLIMATE
 
 ## Examples
 
@@ -16,6 +21,12 @@ Example: new devices
 button:
   - platform: template
     name: "${ir_prefix} Power"
+    ## device id to groups buttons in a device in HomeAssistant
+    device_id: candle_flyingcandle_3btn
+    ## to group buttons in webserver at ir-booster.local | id must be differnt from device_id
+    web_server:
+      sorting_group_id: candle_flyingcandle_3btn_sorting
+      sorting_weight: 1 
     on_press:
       - remote_transmitter.transmit_nec:
           address: ${ir_addr}
@@ -35,4 +46,16 @@ packages:
     ref: master
     files: [remote/OSRAM/LIGHT-24btn.yaml]
     refresh: 1d
+
+web_server:
+  version: 3
+  sorting_groups:
+    - id: osram_light_24btn_sorting
+      name: OSRAM lightbulb
+      sorting_weight: 20
+
+esphome:
+  devices:
+    - id: osram_light_24btn
+      name: OSRAM-lightbulb
 ```
