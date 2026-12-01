@@ -1,0 +1,78 @@
+name: Validate remotes
+
+on:
+  pull_request:
+    paths:
+      - "esphome/remote/**"
+      - "tools/validate_remotes.py"
+      - ".github/workflows/validate-remotes.yml"
+  push:
+    branches: [master, main]
+    paths:
+      - "esphome/remote/**"
+      - "tools/validate_remotes.py"
+      - ".github/workflows/validate-remotes.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  structure:
+    name: Struktur, Namen, Bilder
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Abhaengigkeiten installieren
+        run: pip install pyyaml pillow
+
+      - name: Remotes pruefen
+        run: python tools/validate_remotes.py esphome/remote
+
+  esphome-config:
+    name: ESPHome-Konfigurationstest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: ESPHome installieren
+        run: pip install esphome
+
+      - name: Jede Remote als Package einbinden und validieren
+        run: |
+          fail=0
+          mkdir -p "$RUNNER_TEMP/ir-test"
+          while IFS= read -r f; do
+            t="$RUNNER_TEMP/ir-test/test.yaml"
+            cat > "$t" <<EOF
+          substitutions:
+            ir_prefix: "TEST"
+          esphome:
+            name: ir-test
+          esp32:
+            board: esp32-c3-devkitm-1
+            framework:
+              type: esp-idf
+          remote_transmitter:
+            pin: GPIO3
+          packages:
+            remote: !include $(realpath "$f")
+          EOF
+            if ! out=$(esphome config "$t" 2>&1); then
+              echo "::error file=$f::esphome config fehlgeschlagen"
+              echo "$out" | tail -n 25
+              fail=1
+            else
+              echo "OK  $f"
+            fi
+          done < <(find esphome/remote -name '*.yaml' | sort)
+          exit $fail
