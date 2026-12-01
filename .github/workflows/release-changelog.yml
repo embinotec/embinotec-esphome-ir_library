@@ -30,11 +30,11 @@ jobs:
         run: |
           VERSION="${TAG#v}"
           towncrier build --draft --version "$VERSION" \
-            --config towncrier.toml > CHANGELOG.md
-          cat CHANGELOG.md
+            --config towncrier.toml > release-note.md
+          cat release-note.md
 
       - name: Release-Notes ins GitHub-Release schreiben
-        run: gh release edit "$TAG" --notes-file CHANGELOG.md
+        run: gh release edit "$TAG" --notes-file release-note.md
 
       - name: CHANGELOG schreiben und Fragmente entfernen
         run: |
