@@ -2,6 +2,9 @@ button:
   - platform: template
     name: "candle off"
     device_id: candle_flyingcandle_3btn
+    web_server:
+      sorting_group_id: candle_flyingcandle_3btn_sorting
+      sorting_weight: 1
     on_press:
       then:
         - remote_transmitter.transmit_pioneer: 
@@ -10,6 +13,9 @@ button:
   - platform: template
     name: "candle on"
     device_id: candle_flyingcandle_3btn
+    web_server:
+      sorting_group_id: candle_flyingcandle_3btn_sorting
+      sorting_weight: 1 
     on_press:
       then:
         - remote_transmitter.transmit_pioneer: 
@@ -18,6 +24,9 @@ button:
   - platform: template
     name: "6h"
     device_id: candle_flyingcandle_3btn
+    web_server:
+      sorting_group_id: candle_flyingcandle_3btn_sorting
+      sorting_weight: 1
     on_press:
       then:
         - remote_transmitter.transmit_pioneer: 
