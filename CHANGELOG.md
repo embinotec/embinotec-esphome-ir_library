@@ -13,6 +13,7 @@ All notable changes to this project/product will be documented in this file.
 ### Added
 
 - HAPPINTESSLIGHT-submersibe-21btn
+- Changelog file, changlog helper and workflow check + generate
 
 ## [0.1.0](https://github.com/embinotec/embinotec-esphome-ir-library) - 2026-11-30
 
