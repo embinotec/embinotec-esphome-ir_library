@@ -1,6 +1,7 @@
 button:
   - platform: template
     name: "candle off"
+    device_id: candle_flyingcandle_3btn
     on_press:
       then:
         - remote_transmitter.transmit_pioneer: 
@@ -8,6 +9,7 @@ button:
             rc_code_2: 0x0000
   - platform: template
     name: "candle on"
+    device_id: candle_flyingcandle_3btn
     on_press:
       then:
         - remote_transmitter.transmit_pioneer: 
@@ -15,6 +17,7 @@ button:
             rc_code_2: 0x0000
   - platform: template
     name: "6h"
+    device_id: candle_flyingcandle_3btn
     on_press:
       then:
         - remote_transmitter.transmit_pioneer: 
