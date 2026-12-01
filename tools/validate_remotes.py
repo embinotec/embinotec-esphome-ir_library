@@ -94,7 +94,7 @@ def check_image(path):
         return
     if fmt != "WEBP":
         error(path, f"Bildformat ist {fmt}, erwartet WEBP")
-    if size >= IMG_SIZE:
+    if size > IMG_SIZE:
         error(path, f"Bildgroesse ist {size[0]}x{size[1]}, erwartet {IMG_SIZE[0]}x{IMG_SIZE[1]}")
 
 
