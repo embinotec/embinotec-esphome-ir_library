@@ -22,7 +22,7 @@ jobs:
     env:
       ## An towncrier.toml anpassen (directory und [[tool.towncrier.type]])
       FRAGMENT_DIR: .doc
-      FRAGMENT_TYPES: security|rm|dep|add|chg|fixed #|feature|bugfix|doc|removal|misc
+      FRAGMENT_TYPES: security|rm|dep|add|chg|fix #|feature|bugfix|doc|removal|misc
       ## This label on a PR skips the check (e.g., for CI-only changes).
       SKIP_LABEL: no-changelog
 

@@ -67,6 +67,6 @@ name = "Changed"
 showcontent = true
 
 [[tool.towncrier.type]]
-directory = "fixed"
+directory = "fix"
 name = "Fixed"
 showcontent = true
