@@ -5,12 +5,14 @@ on:
     paths:
       - "esphome/remote/**"
       - "tools/validate_remotes.py"
+      - "tools/make_test_config.py"
       - ".github/workflows/validate-remotes.yml"
   push:
-    branches: [master, main]
+    branches: [master]
     paths:
       - "esphome/remote/**"
       - "tools/validate_remotes.py"
+      - "tools/make_test_config.py"
       - ".github/workflows/validate-remotes.yml"
   workflow_dispatch:
 
@@ -26,7 +28,7 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.15"
 
       - name: Abhaengigkeiten installieren
         run: pip install pyyaml pillow
@@ -42,10 +44,10 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.15"
 
       - name: ESPHome installieren
-        run: pip install esphome
+        run: pip install esphome pyyaml
 
       - name: Jede Remote als Package einbinden und validieren
         run: |
@@ -53,20 +55,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/ir-test"
           while IFS= read -r f; do
             t="$RUNNER_TEMP/ir-test/test.yaml"
-            cat > "$t" <<EOF
-          substitutions:
-            ir_prefix: "TEST"
-          esphome:
-            name: ir-test
-          esp32:
-            board: esp32-c3-devkitm-1
-            framework:
-              type: esp-idf
-          remote_transmitter:
-            pin: GPIO3
-          packages:
-            remote: !include $(realpath "$f")
-          EOF
+            # Test-Config inkl. devices, web_server und sorting_groups aus der Remote-Datei erzeugen
+            python tools/make_test_config.py "$f" "$t"
             if ! out=$(esphome config "$t" 2>&1); then
               echo "::error file=$f::esphome config fehlgeschlagen"
               echo "$out" | tail -n 25
