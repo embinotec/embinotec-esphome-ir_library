@@ -22,6 +22,7 @@
 *.png linguist-language=Image
 *.jpg linguist-language=Image
 *.jpeg linguist-language=Image
+*.webp linguist-language=Image
 
 ## CAD files
 *.stl linguist-language=CAD
