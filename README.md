@@ -10,6 +10,7 @@ IR-library for embinotec-esphome-ir_booster project
   - STRIP
   - LAMP
   - OUTDOOR
+  - CANDLE
 - FAN
 - CLIMATE
 

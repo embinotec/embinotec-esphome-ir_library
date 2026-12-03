@@ -8,8 +8,8 @@ button:
       sorting_weight: 1
     on_press:
       - remote_transmitter.transmit_raw: 
-        carrier_frequency: 
-          38kHz code:  [8826, -4097, 458, -603, 432, -580, 478, -580, 454, -558, 455, -604, 431, -604, 983, -1134, 961, -1156, 431, -25000]
+          carrier_frequency: 38kHz 
+          code:  [8826, -4097, 458, -603, 432, -580, 478, -580, 454, -558, 455, -604, 431, -604, 983, -1134, 961, -1156, 431, -25000]
   - platform: template
     name: "MELINERA off"
     device_id: melinera_10369a_5btn
@@ -18,8 +18,8 @@ button:
       sorting_weight: 1
     on_press:
       - remote_transmitter.transmit_raw: 
-        carrier_frequency: 
-          38kHz code: [8823, -4098, 457, -604, 431, -605, 431, -605, 430, -605, 960, -1157, 960, -1159, 430, -605, 430, -603, 431, -25000]
+          carrier_frequency: 38kHz 
+          code: [8823, -4098, 457, -604, 431, -605, 431, -605, 430, -605, 960, -1157, 960, -1159, 430, -605, 430, -603, 431, -25000]
   - platform: template
     name: "MELINERA increase brightness"
     device_id: melinera_10369a_5btn
@@ -28,8 +28,8 @@ button:
       sorting_weight: 1
     on_press:
       - remote_transmitter.transmit_raw: 
-        carrier_frequency: 
-          38kHz code: [8823, -4096, 458, -580, 455, -605, 429, -605, 432, -603, 960, -1157, 432, -581, 982, -1158, 431, -603, 430, -25000]
+          carrier_frequency: 38kHz 
+          code: [8823, -4096, 458, -580, 455, -605, 429, -605, 432, -603, 960, -1157, 432, -581, 982, -1158, 431, -603, 430, -25000]
   - platform: template
     name: "MELINERA decrease brightness"
     device_id: melinera_10369a_5btn
@@ -38,8 +38,8 @@ button:
       sorting_weight: 1
     on_press:
       - remote_transmitter.transmit_raw: 
-        carrier_frequency: 
-          38kHz code: [8823, -4097, 459, -577, 457, -603, 432, -576, 459, -576, 457, -579, 986, -1159, 430, -580, 985, -1132, 456, -25000]
+          carrier_frequency: 38kHz 
+          code: [8823, -4097, 459, -577, 457, -603, 432, -576, 459, -576, 457, -579, 986, -1159, 430, -580, 985, -1132, 456, -25000]
   - platform: template
     name: "MELINERA 6H timer"
     device_id: melinera_10369a_5btn
@@ -48,8 +48,8 @@ button:
       sorting_weight: 1
     on_press:
       - remote_transmitter.transmit_raw: 
-        carrier_frequency: 
-          38kHz code:  [8822, -4097, 457, -579, 456, -582, 452, -581, 454, -605, 430, -605, 959, -1158, 431, -580, 983, -1158, 430, -25000]
+          carrier_frequency: 38kHz 
+          code:  [8822, -4097, 457, -579, 456, -582, 452, -581, 454, -605, 430, -605, 959, -1158, 431, -580, 983, -1158, 430, -25000]
   - platform: template
     name: "MELINERA RGB mode"
     device_id: melinera_10369a_5btn
@@ -58,5 +58,5 @@ button:
       sorting_weight: 1
     on_press:
       - remote_transmitter.transmit_raw: 
-        carrier_frequency: 
-          38kHz code: [8822, -4099, 456, -580, 456, -579, 455, -581, 454, -579, 986, -1158, 961, -1158, 960, -1158, 431, -577, 456, -25000]
+          carrier_frequency: 38kHz 
+          code: [8822, -4099, 456, -580, 456, -579, 455, -581, 454, -579, 986, -1158, 961, -1158, 960, -1158, 431, -577, 456, -25000]
