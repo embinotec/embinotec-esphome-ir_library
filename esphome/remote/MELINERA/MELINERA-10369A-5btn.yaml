@@ -1,0 +1,52 @@
+### MELINERA 10369A 5 button remote control for electrical christmas tree lights.
+button:
+  - platform: template
+    name: "MELINERA on"
+    device_id: melinera_10369a_5btn
+    web_server:
+      sorting_group_id: melinera_10369a_5btn_sorting
+      sorting_weight: 1
+    on_press:
+      - remote_transmitter.transmit_raw: 
+        carrier_frequency: 
+          38kHz code: [8832, -4104, 457, -579, 458, -580, 456, -580, 456, -580, 456, -581, 456, -580, 986, -1160, 961, -1159, 430, -25000]
+  - platform: template
+    name: "MELINERA off"
+    device_id: melinera_10369a_5btn
+    web_server:
+      sorting_group_id: melinera_10369a_5btn_sorting
+      sorting_weight: 1
+    on_press:
+      - remote_transmitter.transmit_raw: 
+        carrier_frequency: 
+          38kHz code: [8833, -4104, 457, -605, 432, -604, 431, -605, 431, -606, 960, -1159, 962, -1158, 432, -605, 430, -604, 431, -25000]
+  - platform: template
+    name: "MELINERA increase brightness"
+    device_id: melinera_10369a_5btn
+    web_server:
+      sorting_group_id: melinera_10369a_5btn_sorting
+      sorting_weight: 1
+    on_press:
+      - remote_transmitter.transmit_raw: 
+        carrier_frequency: 
+          38kHz code: [8833, -4103, 458, -581, 456, -604, 431, -582, 454, -606, 960, -1160, 455, -582, 961, -1160, 431, -604, 430, -25000]
+  - platform: template
+    name: "MELINERA decrease brightness"
+    device_id: melinera_10369a_5btn
+    web_server:
+      sorting_group_id: melinera_10369a_5btn_sorting
+      sorting_weight: 1
+    on_press:
+      - remote_transmitter.transmit_raw: 
+        carrier_frequency: 
+          38kHz code: [8858, -4077, 459, -577, 484, -551, 459, -578, 459, -576, 989, -1133, 458, -577, 989, -1133, 988, -1131, 458, -25000]
+  - platform: template
+    name: "MELINERA 6H timer"
+    device_id: melinera_10369a_5btn
+    web_server:
+      sorting_group_id: melinera_10369a_5btn_sorting
+      sorting_weight: 1
+    on_press:
+      - remote_transmitter.transmit_raw: 
+        carrier_frequency: 
+          38kHz code: [8831, -4105, 457, -582, 455, -581, 456, -581, 454, -583, 454, -580, 986, -1160, 431, -582, 985, -1158, 431, -25000]
