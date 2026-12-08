@@ -1,6 +1,7 @@
 button:
   - platform: template
     name: "HAPPINESSLIGHT on"
+    id: happiness_on
     device_id: happiness_submersibe_21btn
     web_server:
       sorting_group_id: happiness_submersibe_21btn_sorting
@@ -9,6 +10,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x0045, rc_code_2: 0x0000}
   - platform: template
     name: "HAPPINESSLIGHT off"
+    id: happiness_off
     device_id: happiness_submersibe_21btn
     web_server:
       sorting_group_id: happiness_submersibe_21btn_sorting
@@ -17,6 +19,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x0046, rc_code_2: 0x0000}
   - platform: template
     name: "HAPPINESSLIGHT FLASH"
+    id: happiness_flash
     device_id: happiness_submersibe_21btn
     web_server:
       sorting_group_id: happiness_submersibe_21btn_sorting
@@ -25,6 +28,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x0047, rc_code_2: 0x0000}
   - platform: template
     name: "HAPPINESSLIGHT STROBE"
+    id: happiness_strobe
     device_id: happiness_submersibe_21btn
     web_server:
       sorting_group_id: happiness_submersibe_21btn_sorting
@@ -33,6 +37,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x0044, rc_code_2: 0x0000}
   - platform: template
     name: "HAPPINESSLIGHT FADE"
+    id: happiness_fade
     device_id: happiness_submersibe_21btn
     web_server:
       sorting_group_id: happiness_submersibe_21btn_sorting
@@ -41,6 +46,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x0040, rc_code_2: 0x0000}
   - platform: template
     name: "HAPPINESSLIGHT SMOOTH"
+    id: happiness_smooth
     device_id: happiness_submersibe_21btn
     web_server:
       sorting_group_id: happiness_submersibe_21btn_sorting
@@ -49,6 +55,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x0043, rc_code_2: 0x0000}
   - platform: template
     name: "HAPPINESSLIGHT increase brightness"
+    id: happiness_increase_brightness
     device_id: happiness_submersibe_21btn
     web_server:
       sorting_group_id: happiness_submersibe_21btn_sorting
@@ -57,6 +64,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x0007, rc_code_2: 0x0000}
   - platform: template
     name: "HAPPINESSLIGHT decrease brightness"
+    id: happiness_decrease_brightness
     device_id: happiness_submersibe_21btn
     web_server:
       sorting_group_id: happiness_submersibe_21btn_sorting
@@ -65,6 +73,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x0015, rc_code_2: 0x0000}
   - platform: template
     name: "HAPPINESSLIGHT W"
+    id: happiness_w
     device_id: happiness_submersibe_21btn
     web_server:
       sorting_group_id: happiness_submersibe_21btn_sorting
@@ -73,6 +82,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x0009, rc_code_2: 0x0000}
   - platform: template
     name: "HAPPINESSLIGHT R"
+    id: happiness_r
     device_id: happiness_submersibe_21btn
     web_server:
       sorting_group_id: happiness_submersibe_21btn_sorting
@@ -81,6 +91,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x0016, rc_code_2: 0x0000}
   - platform: template
     name: "HAPPINESSLIGHT G"
+    id: happiness_g
     device_id: happiness_submersibe_21btn
     web_server:
       sorting_group_id: happiness_submersibe_21btn_sorting
@@ -89,6 +100,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x0019, rc_code_2: 0x0000}
   - platform: template
     name: "HAPPINESSLIGHT B"
+    id: happiness_b
     device_id: happiness_submersibe_21btn
     web_server:
       sorting_group_id: happiness_submersibe_21btn_sorting
@@ -97,6 +109,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x000D, rc_code_2: 0x0000}
   - platform: template
     name: "HAPPINESSLIGHT R66"
+    id: happiness_r66
     device_id: happiness_submersibe_21btn
     web_server:
       sorting_group_id: happiness_submersibe_21btn_sorting
@@ -105,6 +118,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x000D, rc_code_2: 0x0000}
   - platform: template
     name: "HAPPINESSLIGHT G66"
+    id: happiness_g66
     device_id: happiness_submersibe_21btn
     web_server:
       sorting_group_id: happiness_submersibe_21btn_sorting
@@ -113,6 +127,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x0018, rc_code_2: 0x0000}
   - platform: template
     name: "HAPPINESSLIGHT B66"
+    id: happiness_b66
     device_id: happiness_submersibe_21btn
     web_server:
       sorting_group_id: happiness_submersibe_21btn_sorting
@@ -121,6 +136,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x005E, rc_code_2: 0x0000}
   - platform: template
     name: "HAPPINESSLIGHT R33"
+    id: happiness_r33
     device_id: happiness_submersibe_21btn
     web_server:
       sorting_group_id: happiness_submersibe_21btn_sorting
@@ -129,6 +145,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x0008, rc_code_2: 0x0000}
   - platform: template
     name: "HAPPINESSLIGHT G33"
+    id: happiness_g33
     device_id: happiness_submersibe_21btn
     web_server:
       sorting_group_id: happiness_submersibe_21btn_sorting
@@ -137,6 +154,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x001C, rc_code_2: 0x0000}
   - platform: template
     name: "HAPPINESSLIGHT B33"
+    id: happiness_b33
     device_id: happiness_submersibe_21btn
     web_server:
       sorting_group_id: happiness_submersibe_21btn_sorting
@@ -145,6 +163,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x005A, rc_code_2: 0x0000}
   - platform: template
     name: "HAPPINESSLIGHT R00"
+    id: happiness_r00
     device_id: happiness_submersibe_21btn
     web_server:
       sorting_group_id: happiness_submersibe_21btn_sorting
@@ -153,6 +172,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x0042, rc_code_2: 0x0000}
   - platform: template
     name: "HAPPINESSLIGHT G00"
+    id: happiness_g00
     device_id: happiness_submersibe_21btn
     web_server:
       sorting_group_id: happiness_submersibe_21btn_sorting
@@ -161,6 +181,7 @@ button:
         - remote_transmitter.transmit_pioneer: {rc_code_1: 0x0052, rc_code_2: 0x0000}
   - platform: template
     name: "HAPPINESSLIGHT B00"
+    id: happiness_b00
     device_id: happiness_submersibe_21btn
     web_server:
       sorting_group_id: happiness_submersibe_21btn_sorting

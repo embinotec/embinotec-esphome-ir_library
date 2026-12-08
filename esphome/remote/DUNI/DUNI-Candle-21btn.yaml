@@ -1,6 +1,7 @@
 button:
   - platform: template
     name: "DUNI on"
+    id: duni_on
     device_id: duni_candle_21btn
     web_server:
       sorting_group_id: duni_candle_21btn_sorting
@@ -9,6 +10,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x8012, rc_code_2: 0x0000}
   - platform: template
     name: "DUNI off"
+    id: duni_off
     device_id: duni_candle_21btn
     web_server:
       sorting_group_id: duni_candle_21btn_sorting
@@ -17,6 +19,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x8001, rc_code_2: 0x0000}
   - platform: template
     name: "DUNI timer"
+    id: duni_timer
     device_id: duni_candle_21btn
     web_server:
       sorting_group_id: duni_candle_21btn_sorting
@@ -25,6 +28,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x8004, rc_code_2: 0x0000}
   - platform: template
     name: "DUNI Smooth"
+    id: duni_smooth
     device_id: duni_candle_21btn
     web_server:
       sorting_group_id: duni_candle_21btn_sorting
@@ -33,6 +37,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x801A, rc_code_2: 0x0000}
   - platform: template
     name: "DUNI Nightlight"
+    id: duni_nightlight
     device_id: duni_candle_21btn
     web_server:
       sorting_group_id: duni_candle_21btn_sorting
@@ -41,6 +46,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x801E , rc_code_2: 0x0000}
   - platform: template
     name: "DUNI candle"
+    id: duni_candle
     device_id: duni_candle_21btn
     web_server:
       sorting_group_id: duni_candle_21btn_sorting
@@ -49,6 +55,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x8002, rc_code_2: 0x0000}
   - platform: template
     name: "DUNI light"
+    id: duni_light
     device_id: duni_candle_21btn
     web_server:
       sorting_group_id: duni_candle_21btn_sorting
@@ -57,6 +64,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x8003, rc_code_2: 0x0000}
   - platform: template
     name: "DUNI increase brightness"
+    id: duni_increase_brightness
     device_id: duni_candle_21btn
     web_server:
       sorting_group_id: duni_candle_21btn_sorting
@@ -65,6 +73,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x8006, rc_code_2: 0x0000}
   - platform: template
     name: "DUNI decrease brightness"
+    id: duni_decrease_brightness
     device_id: duni_candle_21btn
     web_server:
       sorting_group_id: duni_candle_21btn_sorting
@@ -73,6 +82,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x8005, rc_code_2: 0x0000}
   - platform: template
     name: "DUNI R"
+    id: duni_r
     device_id: duni_candle_21btn
     web_server:
       sorting_group_id: duni_candle_21btn_sorting
@@ -81,6 +91,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x8007, rc_code_2: 0x0000}
   - platform: template
     name: "DUNI G"
+    id: duni_g
     device_id: duni_candle_21btn
     web_server:
       sorting_group_id: duni_candle_21btn_sorting
@@ -89,6 +100,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x8008, rc_code_2: 0x0000}
   - platform: template
     name: "DUNI B"
+    id: duni_b
     device_id: duni_candle_21btn
     web_server:
       sorting_group_id: duni_candle_21btn_sorting
@@ -97,6 +109,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x8009, rc_code_2: 0x0000}
   - platform: template
     name: "DUNI W"
+    id: duni_w
     device_id: duni_candle_21btn
     web_server:
       sorting_group_id: duni_candle_21btn_sorting
@@ -105,6 +118,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x8019, rc_code_2: 0x0000}
   - platform: template
     name: "DUNI R66"
+    id: duni_r66
     device_id: duni_candle_21btn
     web_server:
       sorting_group_id: duni_candle_21btn_sorting
@@ -113,6 +127,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x800A, rc_code_2: 0x0000}
   - platform: template
     name: "DUNI G66"
+    id: duni_g66
     device_id: duni_candle_21btn
     web_server:
       sorting_group_id: duni_candle_21btn_sorting
@@ -121,6 +136,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x801B, rc_code_2: 0x0000}
   - platform: template
     name: "DUNI B66"
+    id: duni_b66
     device_id: duni_candle_21btn
     web_server:
       sorting_group_id: duni_candle_21btn_sorting
@@ -129,6 +145,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x801F, rc_code_2: 0x0000}
   - platform: template
     name: "DUNI R33"
+    id: duni_r33
     device_id: duni_candle_21btn
     web_server:
       sorting_group_id: duni_candle_21btn_sorting
@@ -137,6 +154,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x800C, rc_code_2: 0x0000}
   - platform: template
     name: "DUNI G33"
+    id: duni_g33
     device_id: duni_candle_21btn
     web_server:
       sorting_group_id: duni_candle_21btn_sorting
@@ -145,6 +163,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x800D, rc_code_2: 0x0000}
   - platform: template
     name: "DUNI B33"
+    id: duni_b33
     device_id: duni_candle_21btn
     web_server:
       sorting_group_id: duni_candle_21btn_sorting
@@ -153,6 +172,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x800E, rc_code_2: 0x0000}
   - platform: template
     name: "DUNI R00"
+    id: duni_r00
     device_id: duni_candle_21btn
     web_server:
       sorting_group_id: duni_candle_21btn_sorting
@@ -161,6 +181,7 @@ button:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x8000, rc_code_2: 0x0000}
   - platform: template
     name: "DUNI G00"
+    id: duni_g00
     device_id: duni_candle_21btn
     web_server:
       sorting_group_id: duni_candle_21btn_sorting
