@@ -1,6 +1,7 @@
 button:
   - platform: template
     name: "candle off"
+    id: candle_off
     device_id: candle_flyingcandle_3btn
     web_server:
       sorting_group_id: candle_flyingcandle_3btn_sorting
@@ -12,6 +13,7 @@ button:
             rc_code_2: 0x0000
   - platform: template
     name: "candle on"
+    id: candle_on
     device_id: candle_flyingcandle_3btn
     web_server:
       sorting_group_id: candle_flyingcandle_3btn_sorting
@@ -23,6 +25,7 @@ button:
             rc_code_2: 0x0000
   - platform: template
     name: "6h"
+    id: candle_6h
     device_id: candle_flyingcandle_3btn
     web_server:
       sorting_group_id: candle_flyingcandle_3btn_sorting
