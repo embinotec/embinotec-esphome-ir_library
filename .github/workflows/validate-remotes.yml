@@ -21,7 +21,7 @@ permissions:
 
 jobs:
   structure:
-    name: Struktur, Namen, Bilder
+    name: Struktur, Namen, IDs, Bilder
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -33,6 +33,8 @@ jobs:
       - name: Abhaengigkeiten installieren
         run: pip install pyyaml pillow
 
+      ## Dateiname, Ordner, Bild (WebP 600x800), Button-Anzahl sowie id, device_id und
+      ## web_server.sorting_group_id (nur a-z, 0-9, _ und in der Bibliothek eindeutig)
       - name: Remotes pruefen
         run: python tools/validate_remotes.py esphome/remote
 

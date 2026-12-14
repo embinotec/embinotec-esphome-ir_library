@@ -59,18 +59,28 @@ esphome/remote/
 
 ### YAML content
 
-The file contains one top-level `button:` list. Every entry has `platform`, `name` and `on_press`:
+The file contains one top-level `button:` list. Every entry has `platform`, `id`, `name`, `device_id`, `web_server` (with `sorting_group_id`) and `on_press`:
 
 ```yaml
-## OSRAM LIGHT remote, 24 buttons
+## OSRAM LIGHTBULB remote, 24 buttons
 
 button:
   - platform: template
+    id: osram_lightbulb_24btn_on
     name: "${ir_prefix} on"
+    device_id: osram_lightbulb_24btn
+    web_server:
+      sorting_group_id: osram_lightbulb_24btn_sorting
+      sorting_weight: 1
     on_press:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x0007, rc_code_2: 0x0000}
   - platform: template
+    id: osram_lightbulb_24btn_off
     name: "${ir_prefix} off"
+    device_id: osram_lightbulb_24btn
+    web_server:
+      sorting_group_id: osram_lightbulb_24btn_sorting
+      sorting_weight: 2
     on_press:
       - remote_transmitter.transmit_pioneer: {rc_code_1: 0x0006, rc_code_2: 0x0000}
 ```
@@ -78,11 +88,16 @@ button:
 Rules:
 
 - Start every button name with `${ir_prefix}`. The including configuration sets the prefix.
+- Every button has an `id`, a `device_id` and a `web_server: sorting_group_id`. One remote file is one sub-device with one sorting group.
+- IDs contain **only lowercase letters, digits and underscores**, start with a letter, and never contain hyphens. `duni-on` is rejected, use `duni_on`.
+- IDs must be unique across the whole library: every `id` once, and a `device_id` or `sorting_group_id` only in the file it belongs to. Otherwise two packages in one configuration collide.
+- Recommended naming (the check only warns): `device_id` is the file name in lowercase with `-` replaced by `_` (`OSRAM-LIGHTBULB-24btn.yaml` gives `osram_lightbulb_24btn`) and `sorting_group_id` is `<device_id>_sorting`. Prefix every button `id` with the `device_id`.
 - Write the action parameters in **flow style** on one line (`{key: value, ...}`). It cannot lose its indentation when copied.
 - Button names must be unique within a file. ESPHome rejects duplicates.
 - Every button gets its own code. The check warns if two buttons send the same code.
 - Use two spaces for indentation and never tabs. Do not copy from a web page without checking for non-breaking spaces.
-- No `!secret`, no credentials, no `device_id`.
+- No `!secret` and no credentials.
+- The including configuration declares the sub-devices (`esphome: devices:` with `relation`) and the sorting groups (`web_server: sorting_groups:`) for these IDs. The CI test configuration does that automatically.
 
 ### Recording the codes
 
