@@ -2,10 +2,10 @@
 button:
   - platform: template
     name: "power"
-    id: power
-    device_id: brandson_fan_303351_6btn
+    id: power-onoff
+    device_id: brandson-fan_303351_6btn
     web_server:
-      sorting_group_id: brandson_fan_303351_6btn_sorting
+      sorting_group_id: brandson_fan_303351-6btn_sorting
       sorting_weight: 1
     on_press:
       - remote_transmitter.transmit_raw: 
