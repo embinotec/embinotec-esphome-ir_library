@@ -5,7 +5,7 @@ button:
     id: power_on
     device_id: benq_beamer_32btn
     web_server:
-      sorting_group_id: benq_beamer-32btn_sorting
+      sorting_group_id: benq_beamer_32btn_sorting
       sorting_weight: 1
     on_press:
       - remote_transmitter.transmit_raw:
@@ -17,7 +17,7 @@ button:
     id: power_off
     device_id: benq_beamer_32btn 
     web_server:
-        sorting_group_id: benq_beamer-32btn_sorting
+        sorting_group_id: benq_beamer_32btn_sorting
         sorting_weight: 1
     on_press:
       - remote_transmitter.transmit_raw:
