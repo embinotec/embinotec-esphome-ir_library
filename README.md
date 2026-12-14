@@ -2,7 +2,6 @@
 
 IR-library for embinotec-esphome-ir_booster project
 
-
 ## Cathegories
 
 - LIGHT
@@ -13,6 +12,9 @@ IR-library for embinotec-esphome-ir_booster project
   - CANDLE
 - FAN
 - CLIMATE
+- MULTIMEDIA
+  - TV
+  - BEAMER
 
 ## Examples
 
@@ -22,6 +24,7 @@ Example: new devices
 button:
   - platform: template
     name: "${ir_prefix} Power"
+    id: power
     ## device id to groups buttons in a device in HomeAssistant
     device_id: candle_flyingcandle_3btn
     ## to group buttons in webserver at ir-booster.local | id must be differnt from device_id
@@ -34,7 +37,7 @@ button:
           command: 0x00
 ```
 
-## integration into ir-booster
+## integration into ir-blaster
 
 ```yaml
 substitutions:
