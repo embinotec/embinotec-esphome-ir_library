@@ -4,9 +4,9 @@ button:
   - platform: template
     name: "power on"
     id: power_on
-    device_id: benq_beamer_33btn
+    device_id: benq_beamer_2btn
     web_server:
-      sorting_group_id: benq_beamer_33btn_sorting
+      sorting_group_id: benq_beamer_2btn_sorting
       sorting_weight: 1
     on_press:
       - remote_transmitter.transmit_raw:
@@ -16,9 +16,9 @@ button:
   - platform: template
     name: "power off"
     id: power_off
-    device_id: benq_beamer_33btn 
+    device_id: benq_beamer_2btn 
     web_server:
-        sorting_group_id: benq_beamer_33btn_sorting
+        sorting_group_id: benq_beamer_2btn_sorting
         sorting_weight: 1
     on_press:
       - remote_transmitter.transmit_raw:
