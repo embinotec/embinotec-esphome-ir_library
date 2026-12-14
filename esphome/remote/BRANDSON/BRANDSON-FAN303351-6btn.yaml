@@ -15,7 +15,7 @@ button:
   - platform: template
     name: "speed"
     id: speed
-    device_id: brandson_fan_303351_6btn
+    device_id: brandon_fan_303351_6btn
     web_server:
       sorting_group_id: brandson_fan_303351_6btn_sorting
       sorting_weight: 1 
