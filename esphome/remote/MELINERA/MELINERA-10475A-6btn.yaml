@@ -3,9 +3,9 @@ button:
   - platform: template
     name: "MELINERA on"
     id: melinera_on
-    device_id: melinera_10369a_5btn
+    device_id: melinera_10475a-6btn
     web_server:
-      sorting_group_id: melinera_10369a_5btn_sorting
+      sorting_group_id: melinera_10475a-6btn_sorting
       sorting_weight: 1
     on_press:
       - remote_transmitter.transmit_raw: 
@@ -14,9 +14,9 @@ button:
   - platform: template
     name: "MELINERA off"
     id: melinera_off
-    device_id: melinera_10369a_5btn
+    device_id: melinera_10475a-6btn
     web_server:
-      sorting_group_id: melinera_10369a_5btn_sorting
+      sorting_group_id: melinera_10475a-6btn_sorting
       sorting_weight: 1
     on_press:
       - remote_transmitter.transmit_raw: 
@@ -25,9 +25,9 @@ button:
   - platform: template
     name: "MELINERA increase brightness"
     id: melinera_increase_brightness
-    device_id: melinera_10369a_5btn
+    device_id: melinera_10475a-6btn
     web_server:
-      sorting_group_id: melinera_10369a_5btn_sorting
+      sorting_group_id: melinera_10475a-6btn_sorting
       sorting_weight: 1
     on_press:
       - remote_transmitter.transmit_raw: 
@@ -36,9 +36,9 @@ button:
   - platform: template
     name: "MELINERA decrease brightness"
     id: melinera_decrease_brightness
-    device_id: melinera_10369a_5btn
+    device_id: melinera_10475a-6btn
     web_server:
-      sorting_group_id: melinera_10369a_5btn_sorting
+      sorting_group_id: melinera_10475a-6btn_sorting
       sorting_weight: 1
     on_press:
       - remote_transmitter.transmit_raw: 
@@ -47,9 +47,9 @@ button:
   - platform: template
     name: "MELINERA 6H timer"
     id: melinera_6h_timer
-    device_id: melinera_10369a_5btn
+    device_id: melinera_10475a-6btn
     web_server:
-      sorting_group_id: melinera_10369a_5btn_sorting
+      sorting_group_id: melinera_10475a-6btn_sorting
       sorting_weight: 1
     on_press:
       - remote_transmitter.transmit_raw: 
@@ -58,9 +58,9 @@ button:
   - platform: template
     name: "MELINERA RGB mode"
     id: melinera_rgb_mode
-    device_id: melinera_10369a_5btn
+    device_id: melinera_10475a-6btn
     web_server:
-      sorting_group_id: melinera_10369a_5btn_sorting
+      sorting_group_id: melinera_10475a-6btn_sorting
       sorting_weight: 1
     on_press:
       - remote_transmitter.transmit_raw: 
