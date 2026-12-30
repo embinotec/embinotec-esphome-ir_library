@@ -15,7 +15,9 @@ Regeln:
  10. Diese IDs bestehen nur aus Kleinbuchstaben, Ziffern und Unterstrichen (keine Bindestriche),
      beginnen mit einem Buchstaben und sind in der ganzen Bibliothek eindeutig
      (`id` je Button; `device_id` und `sorting_group_id` je Remote-Datei)
- 11. Warnungen: mehrere device_id oder sorting_group_id in einer Datei, device_id weicht vom
+ 11. `light:` (optional) braucht dieselben IDs wie ein Button; `output`, `script` und `globals`
+     brauchen eine gueltige, bibliotheksweit eindeutige `id`
+ 12. Warnungen: mehrere device_id oder sorting_group_id in einer Datei, device_id weicht vom
      Dateinamen ab (erwartet: Dateiname in Kleinbuchstaben, "-" durch "_" ersetzt),
      sorting_group_id ist nicht <device_id>_sorting
 
@@ -77,6 +79,25 @@ def check_ident(path, where, label, value):
     return True
 
 
+ID_LABELS = {"id": "id", "device_id": "device_id", "sorting_group_id": "web_server: sorting_group_id"}
+
+
+def check_entity_ids(path, where, item, name, file_ids):
+    """id, device_id und web_server.sorting_group_id einer Entity (Button, Light) pruefen und registrieren."""
+    ws = item.get("web_server")
+    found = {
+        "id": item.get("id"),
+        "device_id": item.get("device_id"),
+        "sorting_group_id": ws.get("sorting_group_id") if isinstance(ws, dict) else None,
+    }
+    if not isinstance(ws, dict):
+        error(path, f"{where}: `web_server:` mit `sorting_group_id` fehlt")
+    for key, value in found.items():
+        if check_ident(path, where, ID_LABELS[key], value):
+            REGISTRY[key].setdefault(value, []).append((path, name))
+            file_ids[key].add(value)
+
+
 def check_yaml(path, expected_count):
     try:
         data = yaml.load(path.read_text(encoding="utf-8"), Loader=Loader)
@@ -103,23 +124,22 @@ def check_yaml(path, expected_count):
         name = str(b.get("name", f"#{i}"))
         names[name] += 1
 
-        ## IDs: id, device_id, web_server.sorting_group_id
-        where = f"Button {i} ({name})"
-        ws = b.get("web_server")
-        found = {
-            "id": b.get("id"),
-            "device_id": b.get("device_id"),
-            "sorting_group_id": ws.get("sorting_group_id") if isinstance(ws, dict) else None,
-        }
-        if not isinstance(ws, dict):
-            error(path, f"{where}: `web_server:` mit `sorting_group_id` fehlt")
-        labels = {"id": "id", "device_id": "device_id", "sorting_group_id": "web_server: sorting_group_id"}
-        for key, value in found.items():
-            if check_ident(path, where, labels[key], value):
-                REGISTRY[key].setdefault(value, []).append((path, name))
-                file_ids[key].add(value)
+        check_entity_ids(path, f"Button {i} ({name})", b, name, file_ids)
         sig = json.dumps(b.get("on_press"), sort_keys=True, default=str)
         codes.setdefault(sig, []).append(name)
+
+    ## Weitere Komponenten der Datei: Lights brauchen dieselben IDs wie Buttons (gleiches Sub-Geraet,
+    ## gleiche Sortiergruppe). Fuer output, script und globals genuegt eine gueltige, eindeutige id.
+    for section in ("light", "output", "script", "globals"):
+        for j, item in enumerate(data.get(section) or [], 1):
+            if not isinstance(item, dict):
+                continue
+            label = str(item.get("name", item.get("id", f"#{j}")))
+            where = f"{section} {j} ({label})"
+            if section == "light":
+                check_entity_ids(path, where, item, f"light: {label}", file_ids)
+            elif check_ident(path, where, "id", item.get("id")):
+                REGISTRY["id"].setdefault(item["id"], []).append((path, f"{section}: {label}"))
 
     ## Eine Remote-Datei = ein Sub-Geraet mit einer Sortiergruppe
     expected_dev = path.stem.lower().replace("-", "_")
