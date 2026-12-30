@@ -35,3 +35,29 @@ button:
         - remote_transmitter.transmit_pioneer: 
             rc_code_1: 0x011B
             rc_code_2: 0x0000
+
+
+## ------ Light: Ein/Aus über die Buttons ------
+output:
+  - platform: template
+    id: candle_flyingcandle_3btn_out
+    type: binary
+    write_action:
+      - if:
+          condition:
+            lambda: 'return state;'
+          then:
+            - button.press: candle_flyingcandle_3btn_on
+          else:
+            - button.press: candle_flyingcandle_3btn_off
+
+light:
+  - platform: binary
+    id: candle_flyingcandle_3btn_light
+    name: "Flying Candles"
+    device_id: candle_flyingcandle_3btn
+    web_server:
+      sorting_group_id: candle_flyingcandle_3btn_sorting
+      sorting_weight: 1
+    output: candle_flyingcandle_3btn_out
+    restore_mode: ALWAYS_OFF
