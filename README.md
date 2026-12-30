@@ -23,7 +23,7 @@ Example: new devices
 ```yaml
 button:
   - platform: template
-    name: "${ir_prefix} Power"
+    name: "${ir_prefix} on"
     id: power
     ## device id to groups buttons in a device in HomeAssistant
     device_id: candle_flyingcandle_3btn
@@ -35,6 +35,33 @@ button:
       - remote_transmitter.transmit_nec:
           address: ${ir_addr}
           command: 0x00
+  
+## ------ Light: Ein/Aus über die Buttons ------
+output:
+  - platform: template
+    id: candle_flyingcandle_3btn_out
+    type: binary
+    write_action:
+      - if:
+          condition:
+            lambda: 'return state;'
+          then:
+            - button.press: candle_flyingcandle_3btn_on
+          else:
+            - button.press: candle_flyingcandle_3btn_off
+
+light:
+  - platform: binary
+    id: candle_flyingcandle_3btn_light
+    name: "${ir_prefix} light"
+    device_id: candle_flyingcandle_3btn
+    web_server:
+      sorting_group_id: candle_flyingcandle_3btn_sorting
+      sorting_weight: 1
+    output: candle_flyingcandle_3btn_out
+    restore_mode: ALWAYS_OFF
+
+
 ```
 
 ## integration into ir-blaster
